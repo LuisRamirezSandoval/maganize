@@ -1,54 +1,40 @@
-"""
-URL configuration for control_registros project.
-
-The `urlpatterns` list routes URLs to views. For more information please see:
-    https://docs.djangoproject.com/en/6.0/topics/http/urls/
-Examples:
-Function views
-    1. Add an import:  from my_app import views
-    2. Add a URL to urlpatterns:  path('', views.home, name='home')
-Class-based views
-    1. Add an import:  from other_app.views import Home
-    2. Add a URL to urlpatterns:  path('', Home.as_view(), name='home')
-Including another URLconf
-    1. Import the include() function: from django.urls import include, path
-    2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
-"""
-from django.contrib import admin
-from django.urls import path, include
 from django.conf import settings
 from django.conf.urls.static import static
-from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
+from django.contrib import admin
+from django.urls import include, path
+from drf_spectacular.views import (
+    SpectacularAPIView,
+    SpectacularRedocView,
+    SpectacularSwaggerView,
+)
 from rest_framework_simplejwt.views import (
     TokenBlacklistView,
     TokenObtainPairView,
     TokenRefreshView,
 )
 
+auth_patterns = [
+    path("login/", TokenObtainPairView.as_view(), name="login"),
+    path("refresh/", TokenRefreshView.as_view(), name="refresh"),
+    path("logout/", TokenBlacklistView.as_view(), name="logout"),
+]
+
+# Agregar nuevas rutas
 api_patterns = [
-    # path('articles/', include('Articles.urls')),
-    # path('comments/', include('comments.urls')),
-    # path('media/', include('Media.urls')),
-    # autenticaciones
-    # path('users/', include('users.urls')),
+    path("auth/", include(auth_patterns)),
+]
+
+docs_patterns = [
+    path("", SpectacularAPIView.as_view(), name="schema"),
+    path("redoc/", SpectacularRedocView.as_view(url_name="schema"), name="redoc"),
+    path("swagger-ui/", SpectacularSwaggerView.as_view(url_name="schema"), name="swagger-ui"),
 ]
 
 urlpatterns = [
-    # OpenAPI / Documentación
-    path('api/v1/schema/', SpectacularAPIView.as_view(), name='schema'),
-    path('api/v1/schema/redoc/', SpectacularRedocView.as_view(url_name='schema'), name='redoc'),
-    path('api/v1/schema/swagger-ui/', SpectacularSwaggerView.as_view(url_name='schema'), name='swagger-ui'),
-    #jwt
-    path("api/auth/login/", TokenObtainPairView.as_view(), name="login"),
-    path("api/auth/refresh/", TokenRefreshView.as_view(), name="refresh"),
-    path("api/auth/logout/", TokenBlacklistView.as_view(), name="logout"),
-    #aplicaciones
-    path('api/v1/', include(api_patterns)),
-    #Este es para la pagina DJRF solo dekarlo activo en desarrollo
-    path('admin/', admin.site.urls),
-    # path('api-auth/', include('rest_framework.urls')),
-    # path('__debug__/', include('debug_toolbar.urls'))
+    path("api/v1/", include(api_patterns)),
+    path("admin/", admin.site.urls),
 ]
 
 if settings.DEBUG:
+    urlpatterns += [path("api/v1/schema/", include(docs_patterns))]
     urlpatterns += static(settings.MEDIA_URL, document_root=settings.MEDIA_ROOT)
