@@ -109,14 +109,11 @@ INSTALLED_APPS = [
     'rest_framework',
     'drf_spectacular',
     'django_seed', # quitar si no se va a usar para llenar tablas de prueba  
-    #python manage.py seed Catalogos --number=20
-    # 'debug_toolbar',
     'channels',
-    'Usuarios',
-    'Registros',
-    'Catalogos',
-    'Media',
-    'corsheaders'
+    'corsheaders',
+    'users',
+    'articles',
+    'comments'
 ]
 
 MIDDLEWARE = [
@@ -195,6 +192,7 @@ AUTH_PASSWORD_VALIDATORS = [
     },
 ]
 
+AUTH_USER_MODEL = "users.User"
 
 # Internationalization
 # https://docs.djangoproject.com/en/6.0/topics/i18n/

@@ -18,6 +18,7 @@ django = "*"
 drf-spectacular = "*"
 channels = "*"
 daphne = "*"
+Pillow="*"
 
 [dev-packages]
 

@@ -21,11 +21,11 @@ from django.conf.urls.static import static
 from drf_spectacular.views import SpectacularAPIView, SpectacularRedocView, SpectacularSwaggerView
 
 api_patterns = [
-    path('registros/', include('Registros.urls')),
-    path('catalogos/', include('Catalogos.urls')),
-    path('media/', include('Media.urls')),
+    # path('articles/', include('Articles.urls')),
+    # path('comments/', include('comments.urls')),
+    # path('media/', include('Media.urls')),
     # autenticaciones
-    path('usuarios/', include('Usuarios.urls')),
+    # path('users/', include('users.urls')),
 ]
 
 urlpatterns = [
