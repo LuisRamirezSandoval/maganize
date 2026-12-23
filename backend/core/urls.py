@@ -22,6 +22,8 @@ auth_patterns = [
 # Agregar nuevas rutas
 api_patterns = [
     path("auth/", include(auth_patterns)),
+    path("", include("articles.urls")),
+    path("", include("comments.urls")),
 ]
 
 docs_patterns = [
