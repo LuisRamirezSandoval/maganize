@@ -1,6 +1,6 @@
 from rest_framework.routers import SimpleRouter
 
-from articles.views import ArticleViewSet
+from articles.viewsets import ArticleViewSet
 
 router = SimpleRouter()
 router.register("articles", ArticleViewSet, basename="article")
