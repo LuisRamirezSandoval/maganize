@@ -10,7 +10,7 @@ from core.authentication import TokenDelete
 from django.core.exceptions import ImproperlyConfigured
 from rest_framework import status
 from django.http import Http404
-from .pagination import PaginacionMediana
+from .pagination import MediumPagination
 from django.utils.text import get_valid_filename
 from response import (
     bad_request_response,
@@ -64,7 +64,7 @@ class GestorOrdenamiento:
 
     """
     filter_backends = [ DjangoFilterBackend]
-    pagination_class = PaginacionMediana
+    pagination_class = MediumPagination
 
 
 """ 
