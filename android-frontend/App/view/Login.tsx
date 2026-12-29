@@ -8,14 +8,15 @@ import {
     KeyboardAvoidingView, 
     Platform 
 } from 'react-native';
-import { useUserStore } from '@/App/store/auth';
+import { useUserStore, type Tokens } from '@/App/store/auth';
 import { User, Key } from 'lucide-react-native';
 import { crudApi } from '@/App/api/crud';
 import { Card, TextInput, Button } from '@/components';
 import logo from '@/assets/logo.png';
 import { alertaBasica } from '@/App/helpers'; 
+import { rawColors } from '@/assets/themes';
 
-const loginApi = crudApi("usuarios/login");
+const loginApi = crudApi("auth/login");
 
 export default function Login({ navigation, route }: any) {
     const userStore = useUserStore();
@@ -31,23 +32,24 @@ export default function Login({ navigation, route }: any) {
     const handleLogin = async () => {
         if (isLoading) return;
 
-        setMensaje("Autenticando...");
+        setMensaje('Autenticando...');
         setIsLoading(true);
         setError({});
 
         try {
-            const response = await loginApi.create(payload);
-            userStore.login(response.data);
+            const tokens = await loginApi.create<Tokens>(payload);
+            userStore.login(tokens);
         } catch (err: any) {
-            setIsLoading(false);
-
             const errorData = err.response?.data || {};
             setError(errorData.data || errorData);
 
-            const titulo = errorData.error ? "Error" : "Error al iniciar sesión";
-            const mensajeBack = errorData.message || errorData.error || "Verifica tus datos e intenta nuevamente.";
+            const message = err.response
+                ? errorData.detail || errorData.message || 'Verifica tus datos e intenta nuevamente.'
+                : 'No fue posible conectar con el servidor.';
 
-            alertaBasica(titulo, mensajeBack, "Aceptar");
+            alertaBasica('Error al iniciar sesión', message, 'Aceptar');
+        } finally {
+            setIsLoading(false);
         }
     };
 
@@ -134,7 +136,7 @@ export default function Login({ navigation, route }: any) {
             {isLoading && (
                 <View className="absolute inset-0 z-50 items-center justify-center bg-black/50">
                     <View className="bg-card px-6 py-6 rounded-2xl items-center shadow-lg">
-                        <ActivityIndicator size="large" color="#3b82f6" />
+                        <ActivityIndicator size="large" color={rawColors.dark.primary} />
                         <Text className="mt-3 text-base font-semibold text-foreground">
                             {mensaje}
                         </Text>
