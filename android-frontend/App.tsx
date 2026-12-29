@@ -6,6 +6,7 @@ import Router from '@/App/router/index';
 import { useThemeStore } from '@/App/store/useTheme';
 import { themes, injectCSSForPC } from '@/assets/themes';
 import { cssInterop } from 'nativewind';
+import { StatusBar } from 'expo-status-bar';
 import "./global.css";
 
 cssInterop(Animated.View, {
@@ -34,6 +35,7 @@ export default function App() {
 
     return (
         <SafeAreaProvider>
+            <StatusBar style="light"/>
             <View 
                 className="flex-1 bg-background"
                 style={isDark ? themes.dark : themes.light}
